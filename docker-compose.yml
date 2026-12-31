@@ -1,0 +1,18 @@
+# New API：模型分发 / 多用户 / 令牌管理（3000 端口）
+# 官方镜像：https://hub.docker.com/r/calciumion/new-api
+# 启动：docker compose up -d
+services:
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: workbuddy-newapi
+    restart: unless-stopped
+    ports:
+      # 只监听本机；要给局域网/其他设备用就把 127.0.0.1 改成 0.0.0.0（注意加访问控制）
+      - "127.0.0.1:3000:3000"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data/new-api:/data
+    # 让容器里可以用 host.docker.internal 访问宿主机上的账号池网关（127.0.0.1:8787）
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

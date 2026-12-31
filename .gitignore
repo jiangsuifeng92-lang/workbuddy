@@ -1,0 +1,14 @@
+# ---- 运行数据（绝不进版本库）----
+gateway2/.venv/
+gateway2/auth/
+gateway2/.env
+gateway2/web/node_modules/
+gateway2/.pnpm-store/
+gateway2/__pycache__/
+**/__pycache__/
+*.pyc
+data/
+.env
+logs/
+*.log
+.DS_Store

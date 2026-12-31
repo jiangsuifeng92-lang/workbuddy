@@ -1,0 +1,5 @@
+node_modules/
+.vite/
+.cache/
+playwright-report/
+test-results/
