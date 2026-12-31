@@ -2,6 +2,8 @@
 
 把多个 **WorkBuddy / CodeBuddy** 账号的可用额度聚合成一个 **OpenAI / Anthropic 兼容 API**：本机跑一个账号池网关（`gateway2`，8787 端口）负责多账号轮换、自动刷新凭证、自动签到；再配 **New API**（3000 端口，Docker 官方镜像）对外发令牌、管渠道、管模型，方便接到你自己的客户端或 API 系统里。
 
+> 第一次用？直接看 **[USAGE.md](USAGE.md)（从零到调用的分步使用说明）**。
+
 > 本项目是 [codebuddy2api](https://github.com/maiphucgiang/codebuddy2api)（MIT）的精简分支：保留 WorkBuddy 账号池与扫码授权，移除了 Trae 代理、本机运维等专属模块。New API 为独立的开源项目（AGPLv3），本仓库只提供 Docker Compose 部署文件，不包含其源码。
 
 ```
@@ -157,7 +159,8 @@ workbuddy-pool/
 │   └── install-launchd.sh    # macOS 开机自启
 ├── docker-compose.yml        # New API 官方镜像部署
 ├── LICENSE                   # MIT
-└── README.md
+├── README.md                 # 项目介绍与对接说明
+└── USAGE.md                  # 分步使用指南（推荐先读）
 ```
 
 ## 安全与免责声明
