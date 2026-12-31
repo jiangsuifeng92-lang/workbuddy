@@ -160,12 +160,16 @@ curl http://127.0.0.1:8787/v1/messages \
 
 ## 五、接入 New API（对外发令牌、多用户、统计用量）
 
-New API 是可选的一层：由它统一发 `sk-` 令牌、管理渠道和可用模型，再转发给账号池网关。它本身是独立开源项目，这里只给 Docker 部署文件。
+New API 是可选的一层：由它统一发 `sk-` 令牌、管理渠道和可用模型，再转发给账号池网关。它本身是独立开源项目（[QuantumNous/new-api](https://github.com/QuantumNous/new-api)），**不包含在本仓库里，也不需要下载源码**：下面的 `docker compose up -d` 会自动拉取官方镜像 `calciumion/new-api:latest`（首次需联网，镜像约几百 MB）。
 
 ```bash
 docker compose up -d
 docker compose logs -f new-api   # 看到启动完成后按 Ctrl+C
 ```
+
+> **没有 Docker 的电脑怎么办？**
+> - 直接跳过本章，用网关自己的 `http://127.0.0.1:8787/v1` + `CODEBUDDY2API_KEY`（见第四节），同样能调模型
+> - 或者到 <https://github.com/QuantumNous/new-api/releases> 按说明下载对应系统的官方二进制 / 安装包，解压后 `chmod +x` 运行，默认监听 3000 端口；这种方式下本章的 Base URL 填 `http://127.0.0.1:8787`
 
 1. 打开 <http://127.0.0.1:3000>，首次进入按向导创建管理员账号（数据库用默认 SQLite 即可）
 2. 「**渠道**」→「**添加渠道**」，按下表填写：

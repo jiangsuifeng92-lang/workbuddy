@@ -41,8 +41,8 @@
 ### 1. 安装并启动账号池网关
 
 ```bash
-git clone <你的仓库地址> workbuddy-pool
-cd workbuddy-pool
+git clone https://github.com/jiangsuifeng92-lang/workbuddy.git
+cd workbuddy
 bash scripts/install.sh      # 建虚拟环境、装依赖、生成随机密码与 API Key
 bash scripts/start.sh        # 启动网关，监听 127.0.0.1:8787
 ```
@@ -65,9 +65,16 @@ bash scripts/start.sh        # 启动网关，监听 127.0.0.1:8787
 
 ### 3. 启动 New API 并接入
 
+> **New API 不包含在本仓库里，也不需要你下载它的源码。** 下面这条 `docker compose up -d` 会自动从 Docker Hub 拉取 New API 官方镜像 `calciumion/new-api:latest` 并启动（首次需要联网，镜像约几百 MB）。
+
 ```bash
 docker compose up -d
 ```
+
+**如果本机没有装 Docker**（两种替代方式）：
+
+- 直接跳过 New API：用网关自己的 `http://127.0.0.1:8787/v1` + `CODEBUDDY2API_KEY`（见本节末尾），功能不受影响，只是少了多令牌/多用户/用量统计
+- 或者手动下载官方二进制：打开 <https://github.com/QuantumNous/new-api/releases>，按 Release 页说明下载你系统对应的文件（如 `new-api-macos-v1.0.0`、`new-api-arm64-v1.0.0`、Windows 的 `.exe`），`chmod +x` 后直接运行，它默认监听 3000 端口。这种「本机直跑」方式下，下面添加渠道时 Base URL 要填 `http://127.0.0.1:8787` 而不是 `host.docker.internal`
 
 1. 打开 <http://127.0.0.1:3000>，按首次向导创建管理员账号（数据库用默认 SQLite 即可）
 2. 「**渠道**」→「**添加渠道**」：
